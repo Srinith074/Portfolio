@@ -6,7 +6,81 @@ import data from '../data.json';
 export function Header(){const [progress,setProgress]=useState(0);useEffect(()=>{const update=()=>setProgress(window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight)*100);window.addEventListener("scroll",update,{passive:true});update();return()=>window.removeEventListener("scroll",update)},[]);const path=usePathname();const [open,setOpen]=useState(false);const [dark,setDark]=useState(false);useEffect(()=>{const d=localStorage.getItem('theme')==='dark';setDark(d);document.documentElement.dataset.theme=d?'dark':'light'},[]);return <header className="header"><div className="shell nav"><Link className="logo" href="/">SS<span>.</span></Link><button className="mobile" aria-expanded={open} onClick={()=>setOpen(!open)}>Menu</button><nav className={open?'open':''}>{[['/','Home'],['/about','About'],['/projects','Projects'],['/contact','Contact']].map(([href,label])=><Link key={href} href={href} aria-current={path===href?'page':undefined} onClick={()=>setOpen(false)}>{label}</Link>)}</nav><button className="theme" aria-label="Toggle color theme" onClick={()=>{const d=!dark;setDark(d);localStorage.setItem('theme',d?'dark':'light');document.documentElement.dataset.theme=d?'dark':'light'}}>{dark?'☀':'◐'}</button></div><div className="scroll-meter" aria-hidden="true" style={{width:`${progress}%`}}/></header>}
 export function Resume(){const ref=useRef<HTMLDialogElement>(null);return <><button className="button primary" onClick={()=>ref.current?.showModal()}>View resume ↗</button><dialog ref={ref} className="resume"><div className="flex justify-between items-center gap-4"><h2>Resume</h2><button className="button" onClick={()=>ref.current?.close()}>Close</button></div><iframe title="Resume PDF" src="/resume.pdf?v=2"/><div className="flex flex-wrap gap-3"><a className="button primary" href="/resume.pdf?v=2" download="Sana_Srinith_Resume.pdf">Download PDF</a><a className="button" href="/resume.pdf?v=2" target="_blank" rel="noreferrer">Open PDF</a></div></dialog></>}
 export function Projects({featured=false}:{featured?:boolean}){const [filter,setFilter]=useState('all');const projects=data.projects.filter(p=>filter==='all'||p.category===filter).slice(0,featured?3:undefined);return <><div className="filters" aria-label="Project filters">{[['all','All'],['ai','AI / ML'],['web','Web / Full-stack']].map(([v,l])=><button key={v} aria-pressed={filter===v} onClick={()=>setFilter(v)}>{l}</button>)}</div><div className={featured?"project-grid featured-grid":"project-grid"}>{projects.map((p,i)=><article className="project" key={p.title}><div className={'art art-'+p.art}><ProjectArt kind={p.art}/><span>CONCEPT GRAPHIC / {String(i+1).padStart(2,'0')}</span></div><div className="project-body"><p className="kicker">{p.label}</p><h3><Link href={"/projects/"+slug(p.title)}>{p.title}</Link></h3><p className="status">{p.status}</p><p>{p.description}</p><div className="tags">{p.technologies.map(t=><span key={t}>{t}</span>)}</div><details><summary>Project details</summary><p>{p.details}</p></details><div className="flex flex-wrap gap-4"><Link href={"/projects/"+slug(p.title)}>Case study ↗</Link><a href={p.source} target="_blank" rel="noreferrer">Source code ↗</a>{p.demo&&<a href={p.demo} target="_blank" rel="noreferrer">Live demo ↗</a>}</div></div></article>)}</div></>}
-export function GitHub(){const [stats,setStats]=useState<{public_repos:number;followers:number}|null>(null);const [error,setError]=useState(false);const [attempt,setAttempt]=useState(0);useEffect(()=>{const c=new AbortController();setError(false);fetch('https://api.github.com/users/Srinith074',{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(setStats).catch(e=>{if(e.name!=='AbortError')setError(true)});return()=>c.abort()},[attempt]);return <div className="panel"><h3>Open source & GitHub</h3>{stats?<p>{stats.public_repos} public repositories · {stats.followers} followers</p>:error?<p>Live stats unavailable. <button onClick={()=>setAttempt(a=>a+1)}>Retry</button></p>:<p>Loading public GitHub stats…</p>}<a href="https://github.com/Srinith074">Explore repositories ↗</a></div>}
+
+export function GitHub() {
+  const [stats, setStats] = useState<{
+    repositories: number;
+    languages: string[];
+    profileUrl: string;
+  } | null>(null);
+
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/github')
+      .then(r => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then(setStats)
+      .catch(() => setError(true));
+  }, []);
+
+  return (
+    <section className="github-dashboard">
+      <p className="kicker">OPEN SOURCE / DEVELOPMENT</p>
+      <h2>GitHub activity</h2>
+      <p>
+        Exploring technologies and building projects
+        through hands-on development.
+      </p>
+
+      <div className="github-profile">
+        <span>@Srinith074</span>
+        {stats && <span className="github-live">● Live API</span>}
+      </div>
+
+      {stats ? (
+        <>
+          <div className="github-stats">
+            <div className="panel github-stat">
+              <strong>{stats.repositories}</strong>
+              <p>Public repositories</p>
+            </div>
+
+            <div className="panel github-stat">
+              <strong>{stats.languages.length}</strong>
+              <p>Languages</p>
+            </div>
+          </div>
+
+          <h3>Languages used in repositories</h3>
+
+          <div className="tags">
+            {stats.languages.map(language => (
+              <span key={language}>{language}</span>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p role="status">
+          {error
+            ? 'Live statistics temporarily unavailable.'
+            : 'Loading GitHub activity…'}
+        </p>
+      )}
+
+      <a
+        className="button"
+        href="https://github.com/Srinith074"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Explore repositories ↗
+      </a>
+    </section>
+  );
+}
 export function ContactForm(){const [state,setState]=useState('');const [busy,setBusy]=useState(false);return <form className="contact-form" onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;setBusy(true);setState('');try{const r=await fetch(data.contactEndpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!r.ok)throw Error();form.reset();setState('Message accepted by the contact service. Thank you!')}catch{setState('Could not send your message. Please retry or use email.')}finally{setBusy(false)}}}><label>Your name<input name="name" required autoComplete="name"/></label><label>Email<input name="email" type="email" required autoComplete="email"/></label><label>Subject<input name="subject" required/></label><label>Message<textarea name="message" rows={6} required/></label><button className="button primary" disabled={busy}>{busy?'Sending…':'Send message ↗'}</button><p role="status">{state}</p></form>}
 
 export function slug(title:string){return title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}

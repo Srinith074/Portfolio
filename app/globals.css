@@ -64,3 +64,69 @@
     transform: none;
   }
 }
+
+/* GitHub Dashboard */
+
+.github-dashboard {
+  margin-top: 80px;
+  padding: 32px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 16px;
+}
+
+.github-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+  font-weight: 600;
+}
+
+.github-live {
+  color: #16a34a;
+  font-size: 12px;
+}
+
+.github-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.github-stat strong {
+  display: block;
+  font-size: 48px;
+  font-weight: 700;
+  color: #7965e8;
+  letter-spacing: -2px;
+}
+
+.github-stat p {
+  margin: 6px 0 0;
+}
+
+.github-dashboard .tags {
+  margin: 16px 0 28px;
+}
+
+.github-dashboard .button {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .github-dashboard {
+    padding: 20px;
+    margin-top: 48px;
+  }
+
+  .github-stat {
+    padding: 16px;
+  }
+
+  .github-stat strong {
+    font-size: 36px;
+  }
+}
