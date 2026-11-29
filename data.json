@@ -224,26 +224,41 @@
       }
     }
   ],
-  "certifications": [
-    {
-      "title": "Programming through Python",
-      "issuer": "CodeChef",
-      "date": "2025"
-    },
-    {
-      "title": "Data Structures through C++",
-      "issuer": "CodeChef",
-      "date": "2025"
-    },
-    {
-      "title": "Design and Analysis of Algorithms",
-      "issuer": "CodeChef",
-      "date": "2025"
-    },
-    {
-      "title": "Introduction to Python OpenCV",
-      "issuer": "Issuer not supplied",
-      "date": "2026"
-    }
-  ]
-}
+"certifications": [
+  {
+    "title": "Introduction to Python OpenCV",
+    "issuer": "Simplilearn SkillUp",
+    "category": "Computer Vision",
+    "file": "/certificates/opencv.pdf"
+  },
+  {
+    "title": "Programming through Python",
+    "issuer": "CodeChef",
+    "category": "Programming",
+    "file": "/certificates/python.pdf"
+  },
+  {
+    "title": "Data Structures through C++",
+    "issuer": "CodeChef",
+    "category": "Data Structures",
+    "file": "/certificates/data-structures.pdf"
+  },
+  {
+    "title": "Design and Analysis of Algorithms",
+    "issuer": "CodeChef",
+    "category": "Algorithms",
+    "file": "/certificates/algorithms.pdf"
+  },
+  {
+    "title": "Competitive Programming Roadmap",
+    "issuer": "CodeChef",
+    "category": "Problem Solving",
+    "file": "/certificates/competitive-programming.pdf"
+  },
+  {
+    "title": "Operating System Lab",
+    "issuer": "CodeChef",
+    "category": "Computer Science",
+    "file": "/certificates/operating-systems.pdf"
+  }
+] }
