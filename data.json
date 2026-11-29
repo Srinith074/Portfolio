@@ -20,7 +20,33 @@
         "React"
       ],
       "source": "https://github.com/Srinith074/autovision-ai",
-      "demo": "https://autovision-ai-eight.vercel.app"
+      "demo": "https://autovision-ai-eight.vercel.app",
+      "caseStudy": {
+        "problem": "Manual vehicle counting from traffic videos can be time-consuming and inconsistent.",
+        "solution": "A computer vision pipeline that detects, tracks and counts vehicles in uploaded traffic videos using pretrained models.",
+        "architecture": [
+          "Video upload",
+          "OpenCV frame processing",
+          "YOLOv8 object detection",
+          "ByteTrack vehicle tracking",
+          "Annotated video and CSV exports"
+        ],
+        "features": [
+          "Vehicle detection in traffic videos",
+          "Unique vehicle counting through tracking",
+          "Annotated video output",
+          "CSV report generation",
+          "React dashboard with FastAPI integration"
+        ],
+        "results": "Demonstrates an integrated vehicle detection and tracking workflow using pretrained YOLOv8.",
+        "limitations": "Academic prototype. Performance depends on video quality, hardware and detection conditions. Production-level accuracy has not been validated.",
+        "learning": [
+          "Computer vision pipelines",
+          "Object detection and tracking",
+          "Python API integration",
+          "Connecting ML systems to web interfaces"
+        ]
+      }
     },
     {
       "title": "Voice Emotion Recognition",
@@ -38,7 +64,32 @@
         "NumPy",
         "Pandas"
       ],
-      "source": "https://github.com/Srinith074/VoiceEmotionRecognition"
+      "source": "https://github.com/Srinith074/VoiceEmotionRecognition",
+      "caseStudy": {
+        "problem": "Recognizing emotional characteristics from speech requires extracting meaningful features from audio signals.",
+        "solution": "A supervised machine learning approach using MFCC features and a Random Forest classifier.",
+        "architecture": [
+          "RAVDESS audio dataset",
+          "Librosa audio processing",
+          "MFCC feature extraction",
+          "Random Forest classification",
+          "Emotion prediction"
+        ],
+        "features": [
+          "Eight emotion classes",
+          "MFCC mean and standard deviation features",
+          "Supervised classification",
+          "Model evaluation"
+        ],
+        "results": "The project README reports 72% classification accuracy on its evaluation setup.",
+        "limitations": "The reported accuracy has not been independently reproduced. Performance on spontaneous speech and unseen recording conditions remains unverified.",
+        "learning": [
+          "Audio feature extraction",
+          "Supervised machine learning",
+          "Classification workflows",
+          "Model evaluation concepts"
+        ]
+      }
     },
     {
       "title": "InsightFlow",
@@ -57,7 +108,33 @@
         "Zustand",
         "Zod"
       ],
-      "source": "https://github.com/Srinith074/InsightFlow"
+      "source": "https://github.com/Srinith074/InsightFlow",
+      "caseStudy": {
+        "problem": "Presenting analytical information clearly requires coordination between data access, application state and visual interfaces.",
+        "solution": "A full-stack analytics application organized into client, server and shared workspaces.",
+        "architecture": [
+          "Server workspace",
+          "API access through Axios",
+          "Data fetching and validation",
+          "Application state management",
+          "React and Recharts visualization"
+        ],
+        "features": [
+          "Full-stack workspace organization",
+          "Chart-based data visualization",
+          "API access",
+          "State management",
+          "Schema-based data validation"
+        ],
+        "results": "Explores the integration of modern full-stack technologies in an analytics application.",
+        "limitations": "Production scalability, security and performance have not been independently evaluated.",
+        "learning": [
+          "Full-stack application structure",
+          "TypeScript development",
+          "API integration",
+          "Data visualization and state management"
+        ]
+      }
     },
     {
       "title": "NetPredict AI",
@@ -74,7 +151,33 @@
         "Data visualization"
       ],
       "source": "https://github.com/Srinith074/netpredict-ai",
-      "demo": "https://netpredict-ai.vercel.app"
+      "demo": "https://netpredict-ai.vercel.app",
+      "caseStudy": {
+        "problem": "Security operations teams need understandable interfaces for investigating network activity and potential threats.",
+        "solution": "An interactive dashboard prototype demonstrating proposed network forecasting and explainable AI workflows.",
+        "architecture": [
+          "Simulated network data",
+          "Scenario selection",
+          "Illustrative threat forecasting",
+          "Explainability interface",
+          "Threat inspection and reporting"
+        ],
+        "features": [
+          "Interactive security scenarios",
+          "Network traffic visualization",
+          "Simulated threat forecasting",
+          "Explainability visualizations",
+          "Threat inspection and reporting"
+        ],
+        "results": "Demonstrates a proposed security operations workflow through an interactive SIH prototype.",
+        "limitations": "Uses simulated benchmarks. Real-time threat detection and a validated ML forecasting backend are not established capabilities.",
+        "learning": [
+          "Cybersecurity dashboard design",
+          "Data visualization",
+          "Explainable AI concepts",
+          "Interactive prototype development"
+        ]
+      }
     },
     {
       "title": "PRASHAM",
@@ -92,7 +195,33 @@
         "Lucide React"
       ],
       "source": "https://github.com/Srinith074/PRASHAM",
-      "demo": "https://prasham.vercel.app"
+      "demo": "https://prasham.vercel.app",
+      "caseStudy": {
+        "problem": "Inconsistent material descriptions and identifiers can create duplicate records across enterprise catalogs.",
+        "solution": "An enterprise interface prototype demonstrating material-code harmonization and human-reviewed matching recommendations.",
+        "architecture": [
+          "Illustrative material records",
+          "Proposed normalization",
+          "Proposed semantic matching",
+          "Duplicate review interface",
+          "Human approval workflow"
+        ],
+        "features": [
+          "Material catalog interface",
+          "Illustrative duplicate detection",
+          "Matching recommendations",
+          "Human review workflows",
+          "Material identity harmonization concept"
+        ],
+        "results": "Demonstrates a proposed material harmonization workflow using synthetic records.",
+        "limitations": "Semantic embeddings and entity resolution are proposed integrations. The system has not been validated against real enterprise catalogs.",
+        "learning": [
+          "Enterprise workflow design",
+          "Data normalization concepts",
+          "Semantic matching concepts",
+          "Human-in-the-loop system design"
+        ]
+      }
     }
   ],
   "certifications": [
