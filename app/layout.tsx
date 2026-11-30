@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: '/social-preview-v2.png',
+        url: '/social-preview.png',
         alt: 'Sana Srinith — AI & ML Developer Portfolio',
       },
     ],
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/social-preview-v2.png'],
+    images: ['/social-preview.png'],
   },
 };
 
