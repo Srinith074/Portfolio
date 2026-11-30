@@ -11,7 +11,7 @@ const description =
   'B.Tech Artificial Intelligence and Machine Learning student at Sreenidhi University. Exploring AI, machine learning and full-stack development. Open to internship opportunities.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://srinith.in'),
+    metadataBase: new URL('https://www.srinith.in'),
 
   title: {
     default: title,
@@ -48,28 +48,33 @@ export const metadata: Metadata = {
     follow: true,
   },
 
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    siteName: 'Sana Srinith Portfolio',
-    title,
-    description,
-    images: [
-      {
-        url: '/social-preview-v2.png',
-        alt: 'Sana Srinith — AI & ML Developer Portfolio',
-      },
-    ],
-  },
 
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-    images: ['/social-preview-v2.png'],
-  },
+openGraph: {
+  type: 'website',
+  locale: 'en_IN',
+  siteName: 'Sana Srinith Portfolio',
+  title,
+  description,
+  images: [
+    {
+      url: 'https://www.srinith.in/social-preview-v2.png',
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+      alt: 'Sana Srinith — AI & ML Developer Portfolio',
+    },
+  ],
+},
+
+twitter: {
+  card: 'summary_large_image',
+  title,
+  description,
+  images: [
+    'https://www.srinith.in/social-preview-v2.png',
+  ],
+},
 };
-
 export default function Layout({
   children,
 }: {
